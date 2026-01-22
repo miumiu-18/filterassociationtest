@@ -5,8 +5,8 @@
   "dependencies": {
     "@cap-js/hana": "^2",
     "@sap/cds": "^9",
-    "express": "^4",
-    "@sap/xssec": "^4"
+    "@sap/xssec": "^4",
+    "express": "^4"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
@@ -15,13 +15,16 @@
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-appspecialist": "cds watch --open appspecialist/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-appspecialist": "cds watch --open appspecialist/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-project1": "cds watch --open project1/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "workspaces": [
     "app/*"
   ],
   "sapux": [
+    "app/appspecialist",
+    "app/project1",
     "app/appspecialist"
   ],
   "cds": {

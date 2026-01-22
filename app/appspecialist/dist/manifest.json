@@ -18,7 +18,7 @@
 		"sourceTemplate": {
 			"id": "@sap/generator-fiori:lrop",
 			"version": "1.19.3",
-			"toolsId": "dbb2dcf5-3cd6-4e4a-a73d-44da9e1aada8"
+			"toolsId": "37552a85-229c-4ffb-9a99-0fb80792bf02"
 		},
 		"dataSources": {
 			"mainService": {

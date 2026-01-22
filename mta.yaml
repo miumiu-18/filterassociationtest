@@ -126,7 +126,7 @@ resources:
           instance:
             existing_destinations_policy: update
             destinations:
-              - Name: srv-api # basta rinominare solo questo
+              - Name: srv-api
                 URL: ~{srv-api/srv-url}
                 Authentication: NoAuthentication
                 Type: HTTP

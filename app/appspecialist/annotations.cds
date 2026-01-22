@@ -1,4 +1,4 @@
-using appspecialist as service from '../../srv/service';
+using appspecialist as service from '../../srv/main/service';
 annotate service.Customers with @(
     UI.FieldGroup #GeneratedGroup : {
         $Type : 'UI.FieldGroupType',
@@ -353,42 +353,6 @@ annotate service.AccountsExecutive with @(
     }
 );
 
-annotate service.Csmanagers with {
-    name @(
-        Common.Label : '{i18n>BdcCsm}',
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'Csmanagers',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : name,
-                    ValueListProperty : 'name',
-                },
-            ],
-        },
-        Common.ValueListWithFixedValues : true,
-    )
-};
-
-annotate service.Specialists with {
-    name @(
-        Common.Label : '{i18n>BdcSpecialist}',
-        Common.ValueList : {
-            $Type : 'Common.ValueListType',
-            CollectionPath : 'Specialists',
-            Parameters : [
-                {
-                    $Type : 'Common.ValueListParameterInOut',
-                    LocalDataProperty : name,
-                    ValueListProperty : 'name',
-                },
-            ],
-        },
-        Common.ValueListWithFixedValues : true,
-    )
-};
-
 annotate service.BDCSpecialists with {
     name @(
         Common.Label : '{i18n>BdcSpecialist}',
@@ -480,4 +444,6 @@ Capabilities: {
 annotate service.Customers with {
     turnover @Measures.ISOCurrency : '€'
 };
+
+
 
