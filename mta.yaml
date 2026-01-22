@@ -1,0 +1,153 @@
+_schema-version: 3.3.0
+ID: appspecialist
+version: 1.0.0
+description: "A simple CAP project."
+parameters:
+  enable-parallel-deployments: true
+  deploy_mode: html5-repo
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+  - name: appspecialist-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api # required by consumers of CAP services (e.g. approuter)
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: appspecialist-auth
+      - name: appspecialist-db
+      - name: appspecialist-destination
+
+  - name: appspecialist-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: appspecialist-db
+
+  - name: appspecialist-app-deployer
+    type: com.sap.application.content
+    path: gen
+    requires:
+      - name: appspecialist-auth
+      - name: srv-api
+      - name: appspecialist-html5-repo-host
+        parameters:
+          content-target: true
+          config:
+            HTML5Runtime_enabled: true
+    build-parameters:
+      build-result: app/
+      requires:
+        - name: appspecialistappspecialist
+          artifacts:
+            - appspecialist.zip
+          target-path: app/
+
+  - name: appspecialistappspecialist
+    type: html5
+    path: app/appspecialist
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+      supported-platforms:
+        []
+
+  - name: appspecialist-destinations
+    type: com.sap.application.content
+    requires:
+      - name: appspecialist-auth
+        parameters:
+          service-key:
+            name: appspecialist-auth-key
+      - name: appspecialist-html5-repo-host
+        parameters:
+          service-key:
+            name: appspecialist-html5-repo-host-key
+      - name: srv-api
+      - name: appspecialist-destination
+        parameters:
+          content-target: true
+    build-parameters:
+      no-source: true
+    parameters:
+      content:
+        instance:
+          existing_destinations_policy: update
+          destinations:
+            - Name: appspecialist-html5-repository
+              ServiceInstanceName: appspecialist-html5-repo-host
+              ServiceKeyName: appspecialist-html5-repo-host-key
+              sap.cloud.service: appspecialist.service
+            - Name: appspecialist-auth
+              Authentication: OAuth2UserTokenExchange
+              ServiceInstanceName: appspecialist-auth
+              ServiceKeyName: appspecialist-auth-key
+              sap.cloud.service: appspecialist.service
+
+resources:
+  - name: appspecialist-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: appspecialist-${space}
+        tenant-mode: dedicated
+  - name: appspecialist-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+  - name: appspecialist-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            existing_destinations_policy: update
+            destinations:
+              - Name: srv-api # basta rinominare solo questo
+                URL: ~{srv-api/srv-url}
+                Authentication: NoAuthentication
+                Type: HTTP
+                ProxyType: Internet
+                HTML5.ForwardAuthToken: true
+                HTML5.DynamicDestination: true
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api # must be used in xs-app.json as well
+          url: ~{srv-url}
+          forwardAuthToken: true
+
+  - name: appspecialist-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+  - name: appspecialist-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime

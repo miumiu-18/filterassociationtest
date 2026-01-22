@@ -1,0 +1,335 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### Customers
+# @name Customers_GET
+GET {{server}}/odata/v4/appspecialist/Customers
+Authorization: Basic {{username}}:{{password}}
+
+
+### Customers Drafts GET
+# @name Customers_Drafts_GET
+GET {{server}}/odata/v4/appspecialist/Customers?$filter=(IsActiveEntity eq false)
+Authorization: Basic {{username}}:{{password}}
+
+
+### Customers Draft POST
+# @name Customers_Draft_POST
+POST {{server}}/odata/v4/appspecialist/Customers
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "planningEntityID": "planningEntityID-22155849",
+  "name": "name-22155849",
+  "iae": "iae-22155849",
+  "rbc": "rbc-22155849",
+  "industry": "industry-22155849",
+  "turnover": 10079893.52,
+  "accountExecutive": {
+    "ID": "42909673-a8ad-4d1a-ad4b-11da181f1ee2"
+  },
+  "bdcspecialist": {
+    "ID": "10244666-1578-40b5-be10-52815964f68a"
+  },
+  "btpspecialist": {
+    "ID": "20835633-ac7b-46e1-a18c-0b2f2eb288a5"
+  },
+  "bdccsm": {
+    "ID": "4581549b-06d5-4019-b153-507a327fab13"
+  },
+  "btpcsm": {
+    "ID": "29022477-8865-4c16-a3bf-8a0ac1f2ed1c"
+  },
+  "mp": {
+    "ID": "14830807-fc13-425b-89b7-609bde9b3733"
+  },
+  "createdAt": "2017-12-02T23:00:00.000Z",
+  "createdBy": "createdBy.d6vk9@example.org",
+  "modifiedAt": "2016-12-12T23:00:00.000Z",
+  "modifiedBy": "modifiedBy.d6vk9@example.com"
+}
+
+
+### Result from POST request above
+@draftID={{Customers_Draft_POST.response.body.$.ID}}
+
+
+### Customers Draft PATCH
+# @name Customers_Draft_Patch
+PATCH {{server}}/odata/v4/appspecialist/Customers(ID={{draftID}},IsActiveEntity=false)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "planningEntityID": "planningEntityID-22155849",
+  "name": "name-22155849",
+  "iae": "iae-22155849",
+  "rbc": "rbc-22155849",
+  "industry": "industry-22155849",
+  "turnover": 10079893.52,
+  "accountExecutive": {
+    "ID": "42909673-a8ad-4d1a-ad4b-11da181f1ee2"
+  },
+  "bdcspecialist": {
+    "ID": "10244666-1578-40b5-be10-52815964f68a"
+  },
+  "btpspecialist": {
+    "ID": "20835633-ac7b-46e1-a18c-0b2f2eb288a5"
+  },
+  "bdccsm": {
+    "ID": "4581549b-06d5-4019-b153-507a327fab13"
+  },
+  "btpcsm": {
+    "ID": "29022477-8865-4c16-a3bf-8a0ac1f2ed1c"
+  },
+  "mp": {
+    "ID": "14830807-fc13-425b-89b7-609bde9b3733"
+  },
+  "createdAt": "2017-12-02T23:00:00.000Z",
+  "createdBy": "createdBy.d6vk9@example.org",
+  "modifiedAt": "2016-12-12T23:00:00.000Z",
+  "modifiedBy": "modifiedBy.d6vk9@example.com"
+}
+
+
+### Customers Draft Prepare
+# @name Customers_Draft_Prepare
+POST {{server}}/odata/v4/appspecialist/Customers(ID={{draftID}},IsActiveEntity=false)/CatalogService.draftPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Customers Draft Activate
+# @name Customers_Draft_Activate
+POST {{server}}/odata/v4/appspecialist/Customers(ID={{draftID}},IsActiveEntity=false)/CatalogService.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### AccountsExecutive
+# @name AccountsExecutive_GET
+GET {{server}}/odata/v4/appspecialist/AccountsExecutive
+Authorization: Basic {{username}}:{{password}}
+
+
+### AccountsExecutive
+# @name AccountsExecutive_POST
+POST {{server}}/odata/v4/appspecialist/AccountsExecutive
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "42909673-a8ad-4d1a-ad4b-11da181f1ee2",
+  "name": "name-4290967"
+}
+
+
+### AccountsExecutive
+# @name AccountsExecutive_PATCH
+PATCH {{server}}/odata/v4/appspecialist/AccountsExecutive/42909673-a8ad-4d1a-ad4b-11da181f1ee2
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "42909673-a8ad-4d1a-ad4b-11da181f1ee2",
+  "name": "name-4290967"
+}
+
+
+### AccountsExecutive
+# @name AccountsExecutive_DELETE
+DELETE {{server}}/odata/v4/appspecialist/AccountsExecutive/42909673-a8ad-4d1a-ad4b-11da181f1ee2
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### BDCSpecialists
+# @name BDCSpecialists_GET
+GET {{server}}/odata/v4/appspecialist/BDCSpecialists
+Authorization: Basic {{username}}:{{password}}
+
+
+### BDCSpecialists
+# @name BDCSpecialists_POST
+POST {{server}}/odata/v4/appspecialist/BDCSpecialists
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "10244666-1578-40b5-be10-52815964f68a",
+  "name": "name-10244666"
+}
+
+
+### BDCSpecialists
+# @name BDCSpecialists_PATCH
+PATCH {{server}}/odata/v4/appspecialist/BDCSpecialists/10244666-1578-40b5-be10-52815964f68a
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "10244666-1578-40b5-be10-52815964f68a",
+  "name": "name-10244666"
+}
+
+
+### BDCSpecialists
+# @name BDCSpecialists_DELETE
+DELETE {{server}}/odata/v4/appspecialist/BDCSpecialists/10244666-1578-40b5-be10-52815964f68a
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### BTPSpecialists
+# @name BTPSpecialists_GET
+GET {{server}}/odata/v4/appspecialist/BTPSpecialists
+Authorization: Basic {{username}}:{{password}}
+
+
+### BTPSpecialists
+# @name BTPSpecialists_POST
+POST {{server}}/odata/v4/appspecialist/BTPSpecialists
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "20835633-ac7b-46e1-a18c-0b2f2eb288a5",
+  "name": "name-20835633"
+}
+
+
+### BTPSpecialists
+# @name BTPSpecialists_PATCH
+PATCH {{server}}/odata/v4/appspecialist/BTPSpecialists/20835633-ac7b-46e1-a18c-0b2f2eb288a5
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "20835633-ac7b-46e1-a18c-0b2f2eb288a5",
+  "name": "name-20835633"
+}
+
+
+### BTPSpecialists
+# @name BTPSpecialists_DELETE
+DELETE {{server}}/odata/v4/appspecialist/BTPSpecialists/20835633-ac7b-46e1-a18c-0b2f2eb288a5
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### BDCCsmanagers
+# @name BDCCsmanagers_GET
+GET {{server}}/odata/v4/appspecialist/BDCCsmanagers
+Authorization: Basic {{username}}:{{password}}
+
+
+### BDCCsmanagers
+# @name BDCCsmanagers_POST
+POST {{server}}/odata/v4/appspecialist/BDCCsmanagers
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "4581549b-06d5-4019-b153-507a327fab13",
+  "name": "name-4581549"
+}
+
+
+### BDCCsmanagers
+# @name BDCCsmanagers_PATCH
+PATCH {{server}}/odata/v4/appspecialist/BDCCsmanagers/4581549b-06d5-4019-b153-507a327fab13
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "4581549b-06d5-4019-b153-507a327fab13",
+  "name": "name-4581549"
+}
+
+
+### BDCCsmanagers
+# @name BDCCsmanagers_DELETE
+DELETE {{server}}/odata/v4/appspecialist/BDCCsmanagers/4581549b-06d5-4019-b153-507a327fab13
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### BTPCsmanagers
+# @name BTPCsmanagers_GET
+GET {{server}}/odata/v4/appspecialist/BTPCsmanagers
+Authorization: Basic {{username}}:{{password}}
+
+
+### BTPCsmanagers
+# @name BTPCsmanagers_POST
+POST {{server}}/odata/v4/appspecialist/BTPCsmanagers
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "29022477-8865-4c16-a3bf-8a0ac1f2ed1c",
+  "name": "name-29022477"
+}
+
+
+### BTPCsmanagers
+# @name BTPCsmanagers_PATCH
+PATCH {{server}}/odata/v4/appspecialist/BTPCsmanagers/29022477-8865-4c16-a3bf-8a0ac1f2ed1c
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "29022477-8865-4c16-a3bf-8a0ac1f2ed1c",
+  "name": "name-29022477"
+}
+
+
+### BTPCsmanagers
+# @name BTPCsmanagers_DELETE
+DELETE {{server}}/odata/v4/appspecialist/BTPCsmanagers/29022477-8865-4c16-a3bf-8a0ac1f2ed1c
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Mps
+# @name Mps_GET
+GET {{server}}/odata/v4/appspecialist/Mps
+Authorization: Basic {{username}}:{{password}}
+
+
+### Mps
+# @name Mps_POST
+POST {{server}}/odata/v4/appspecialist/Mps
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "14830807-fc13-425b-89b7-609bde9b3733",
+  "name": "name-14830807"
+}
+
+
+### Mps
+# @name Mps_PATCH
+PATCH {{server}}/odata/v4/appspecialist/Mps/14830807-fc13-425b-89b7-609bde9b3733
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "14830807-fc13-425b-89b7-609bde9b3733",
+  "name": "name-14830807"
+}
+
+
+### Mps
+# @name Mps_DELETE
+DELETE {{server}}/odata/v4/appspecialist/Mps/14830807-fc13-425b-89b7-609bde9b3733
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
