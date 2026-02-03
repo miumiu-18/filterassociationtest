@@ -1,22 +1,21 @@
 ## Application Details
 |               |
 | ------------- |
-|**Generation Date and Time**<br>Thu Jan 22 2026 11:56:20 GMT+0100 (Central European Standard Time)|
+|**Generation Date and Time**<br>Mon Jan 26 2026 15:02:15 GMT+0100 (Central European Standard Time)|
 |**App Generator**<br>SAP Fiori Application Generator|
 |**App Generator Version**<br>1.19.3|
 |**Generation Platform**<br>Visual Studio Code|
-|**Template Used**<br>List Report Page V4|
+|**Template Used**<br>Basic V4|
 |**Service Type**<br>Local CAP|
 |**Service URL**<br>http://localhost:4004/odata/v4/appspecialist/|
 |**Module Name**<br>appspecialist|
 |**Application Title**<br>App Specialist|
 |**Namespace**<br>|
 |**UI5 Theme**<br>sap_horizon|
-|**UI5 Version**<br>1.143.2|
+|**UI5 Version**<br>1.144.0|
 |**Enable Code Assist Libraries**<br>False|
 |**Enable TypeScript**<br>False|
 |**Add Eslint configuration**<br>False|
-|**Main Entity**<br>Customers|
 
 ## appspecialist
 

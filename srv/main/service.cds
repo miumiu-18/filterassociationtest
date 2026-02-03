@@ -1,8 +1,6 @@
 using { specialist as db } from '../../db/schema';
 
 service appspecialist {
-  
-  @odata.draft.enabled
   entity Customers as projection on db.Customers;
   entity BTPSpecialists as projection on db.BTPSpecialists;
   entity BDCSpecialists as projection on db.BDCSpecialists;
